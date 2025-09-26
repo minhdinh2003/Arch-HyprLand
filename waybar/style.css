@@ -19,7 +19,7 @@ tooltip {
 
 #waybar {
     background: transparent;
-    padding: 5px 0px;
+    padding: 0px;
 }
 
 #taskbar.empty {
@@ -39,7 +39,7 @@ tooltip {
     padding: 0px;
 }
 #workspaces button {
-    color: @foreground;
+    color: @primary;
     border: none;
     padding: 0 9px 0 6px;
 }
@@ -50,46 +50,51 @@ tooltip {
 
 #workspaces button.active {
     color: white;
-    background: @outline;
-    border-radius: 20px;
 }
 #workspaces button.urgent {
     background-color: @red;
-    padding: 0 9px 0 6px;
     border-radius: 20px;
 }
-#group-wifi,
+#wifi,
+#notification,
 #custom-playerctl,
 #taskbar,
-#custom-swaync,
 #custom-power,
-#tray,
 #bluetooth,
-#network,
 #battery,
 #workspaces,
 #custom-menu,
-#pulseaudio,
-#clock {
+#pulseaudio{
     background-color: rgba(0,0,0,0.5);
-    color: @secondary;
-    border: 2px solid @source_color;
+    color: @primary;
     border-radius: 20px;
     padding: 0px 10px;
+    margin: 0 1px;
 }
 
+#wifi{
+    padding: 0;
+    padding-left:3px;
+}
+#network{
+    padding-left: 10px;
+    margin-right:3px;
+}
+#tray{
+    margin-left:5px;
+}
 #custom-swaync{
-    padding-right: 2px;
+    padding-right: 5px;
 }
 #custom-menu{
-    padding-right: 13px;
+    padding-right: 15px;
+    color: @surface_tint;
+    font-size: 115%;
 }
 #custom-power:hover,
 #bluetooth:hover,
-#network:hover,
 #battery:hover,
-#pulseaudio:hover,
-#clock:hover {
+#pulseaudio:hover{
     background-color: alpha(@select, 0.6);
 }
 #workspaces {
@@ -108,8 +113,6 @@ tooltip {
 #pulseaudio {
     color: @orange;
 }
-
-
 #custom-power {
     padding: 0px 10px 0 10px;
 }

@@ -1,26 +1,35 @@
 {
+    "output": [ "eDP-1" ],
     "modules-left": [
-        "custom/menu",
+        "battery",
         "hyprland/workspaces",
         "wlr/taskbar"
         ],
     "modules-center": [
-        "clock",
-        "custom/swaync",
+        
+        
         ],
     "modules-right": [
         "custom/playerctl",
         "group/wifi",
         "pulseaudio",
-        "battery",
-        "custom/power",
+        
+        "group/notification"
         ],
 	"tray": {
 		    "icon-size": 20,
 		    "spacing": 10,
 		    "cursor": true,
 		},
-
+    "group/notification":{
+        "orientation": "inherit",
+        "modules":[
+            "custom/swaync",
+            "clock",
+            
+        ],
+        
+    },
 	"group/wifi": {
 		"orientation": "inherit",
 		"drawer": {
@@ -36,9 +45,10 @@
 
     "clock": {
         "interval": 60,
-        "format": "{:%B | %a %d, %Y | %H:%M}",// 24H
-        "format-alt": "{:%b %d, %H:%M}",
-        "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>",
+        "format": "{:%b %d %H:%M}",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
     },
     "battery": {
         //"interval": 5,
@@ -53,12 +63,12 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "{icon} {capacity}%",
-        "format-charging": " {capacity}%",
-        "format-plugged": "󱘖 {capacity}%",
+        "format": " {capacity}",
+        "format-charging": "  {capacity}",
+        "format-plugged": " 󱘖 {capacity}",
         "format-alt-click": "click",
-        "format-full": "{icon} 100",
-        "format-alt": "{icon} {time}",
+        "format-full": " 100",
+        "format-alt": " {time}",
         "format-icons": [
             "󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"
         ],
@@ -75,7 +85,7 @@
         "format": "<span>{}</span>",
         "return-type": "json",
         "max-length": 25,
-        "exec": "playerctl -a metadata --format '{\"text\": \"{{artist}}  {{markup_escape(title)}}\", \"tooltip\": \"{{playerName}} : {{markup_escape(title)}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F",
+        "exec": "playerctl -a metadata --format '{\"text\": \"{{markup_escape(title)}}\", \"tooltip\": \"{{playerName}} : {{markup_escape(title)}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F",
         "on-click-middle": "playerctl play-pause",
         "on-click": "playerctl previous",
         "on-click-right": "playerctl next",
@@ -90,24 +100,21 @@
     },
 
     "custom/swaync": {
-        "tooltip": true,
-        "tooltip-format": "Left Click: Launch Notification Center\nRight Click: Do not Disturb",
-        "format": "{} {icon} ",
+        "tooltip": false,
+        "format": "{icon}",
         "format-icons": {
-            "notification": "<span foreground='red'><sup></sup></span>",
-            "none": "",
-            "dnd-notification": "<span foreground='red'><sup></sup></span>",
-            "dnd-none": "",
-            "inhibited-notification": "<span foreground='red'><sup></sup></span>",
-            "inhibited-none": "",
-            "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
-            "dnd-inhibited-none": ""
+            "notification": "<span foreground='red'><sup></sup></span>",
+            "none": "",
+            "dnd-notification": "<span foreground='red'><sup></sup></span>",
+            "dnd-none": "",
+            "inhibited-notification": "<span foreground='red'><sup></sup></span>",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
+            "dnd-inhibited-none": ""
         },
         "return-type": "json",
         "exec-if": "which swaync-client",
         "exec": "swaync-client -swb",
-        "on-click": "sleep 0.1 && swaync-client -t -sw",
-        "on-click-right": "swaync-client -d -sw",
         "escape": true,
     },
     "network": {
@@ -162,14 +169,14 @@
         "ignore-list": [
             "wofi",
             "rofi",
-            "ghostty",
-            "ghostty-dropterm"
+            "Ghostty",
+            "Ghostty-dropterm"
             ],
         "visible-on-empty": false
     },
     "hyprland/workspaces": {
         "active-only": false,
-        "all-outputs": true,
+        "all-outputs": false,
         "format": "{icon}",
         "show-special": false,
         "on-click": "activate",
@@ -183,4 +190,26 @@
             "default": "",
         },
     },
+    "hyprland/workspaces#kanji": {
+	"disable-scroll": true,
+	"show-special": false,
+	"all-outputs": true,
+	"format": "{icon}",
+    "persistent-workspaces": {
+      "*": 4
+	},
+	"format-icons": {
+		"1": "一",
+		"2": "二",
+		"3": "三",
+		"4": "四",
+		"5": "五",
+		"6": "六",
+		"7": "七",
+		"8": "八",
+		"9": "九",
+		"10": "十",
+		"11": "五"
+	}
+}
 }
